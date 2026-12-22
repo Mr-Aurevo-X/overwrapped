@@ -39,6 +39,12 @@ body.playing { position: fixed; inset: 0; overflow: hidden; }
 #play footer { bottom: max(3vh, env(safe-area-inset-bottom)); }
 #quip { font: italic 1.25rem Georgia, serif; min-height: 1.5em; margin: 0 0 8px; }
 #give { pointer-events: auto; font-size: .85rem; opacity: .75; font-weight: 400; }
+/* A phone on its side: words left and right, parcel in the middle. */
+@media (orientation: landscape) and (max-height: 480px) {
+  #play header, #play footer { top: 0; bottom: 0; width: 30%; display: grid; align-content: center; justify-items: center; gap: 8px; }
+  #play header { right: auto; }
+  #play footer { left: auto; }
+}
 
 #card { position: absolute; inset: 0; z-index: 2; display: grid; align-content: safe center; justify-items: center; gap: 12px; padding: 20px var(--side); overflow: auto; outline: 0; pointer-events: none; }
 #card > * { pointer-events: auto; }

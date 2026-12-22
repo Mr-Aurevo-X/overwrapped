@@ -43,7 +43,8 @@ export class Parcel {
   size(index) {
     const { clientWidth: width, clientHeight: height } = this.canvas;
     const share = this.layers > 1 ? index / (this.layers - 1) : 0;
-    return Math.min(width * 0.42, height * 0.29, 250) * (1 - 0.38 * share);
+    const onItsSide = width > height && height <= 480;
+    return Math.min(width * (onItsSide ? 0.19 : 0.42), height * (onItsSide ? 0.42 : 0.29), 250) * (1 - 0.38 * share);
   }
 
   middle() { return { x: this.canvas.clientWidth / 2, y: this.canvas.clientHeight * 0.5 }; }
