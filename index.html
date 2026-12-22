@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Overwrapped</title>
+  <meta name="description" content="Someone wrapped something for you. Far too well.">
+  <meta property="og:title" content="🎁 You have to unwrap this">
+  <meta property="og:description" content="Someone wrapped something for you. Far too well.">
+  <meta name="theme-color" content="#12332b">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="make" hidden>
+    <img src="icon.svg" alt="" width="92" height="92">
+    <h1 data-word="title"></h1>
+    <p id="broken" role="alert" data-word="broken" hidden></p>
+    <p class="tagline" data-word="tagline"></p>
+    <form id="form">
+      <label for="message" data-word="message"></label>
+      <textarea id="message" rows="3" required data-hint="messageHint"></textarea>
+      <label for="from" data-word="from"></label>
+      <input id="from" autocomplete="given-name" data-hint="fromHint">
+      <fieldset>
+        <legend data-word="layers"></legend>
+        <label><input type="radio" name="layers" value="3"><b data-word="nice"></b><small data-sheets></small></label>
+        <label><input type="radio" name="layers" value="7" checked><b data-word="annoying"></b><small data-sheets></small></label>
+        <label><input type="radio" name="layers" value="12"><b data-word="cruel"></b><small data-sheets></small></label>
+      </fieldset>
+      <button class="big" data-word="wrap"></button>
+    </form>
+    <p class="promise" data-word="promise"></p>
+  </main>
+
+  <main id="sent" hidden>
+    <img src="icon.svg" alt="" width="92" height="92">
+    <h1 data-word="ready"></h1>
+    <input id="link" readonly aria-label="link">
+    <button id="send" class="big" data-word="share" hidden></button>
+    <button id="copy" class="big" data-word="copy"></button>
+    <button id="try" data-word="tryIt"></button>
+    <button id="another" data-word="again"></button>
+  </main>
+
+  <main id="play" hidden>
+    <header><h1 id="who"></h1><p id="count" aria-live="polite"></p></header>
+    <canvas id="parcel"></canvas>
+    <footer><p id="quip" aria-live="polite"></p><button id="give" data-word="give"></button></footer>
+  </main>
+
+  <section id="card" tabindex="-1" aria-live="assertive" hidden>
+    <div class="note"><p id="text"></p><p id="signed"></p></div>
+    <p id="time"></p>
+    <button id="revenge" class="big" data-word="revenge"></button>
+    <div class="row"><button id="tell" data-word="tell" hidden></button><button id="again" data-word="replay"></button></div>
+  </section>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
