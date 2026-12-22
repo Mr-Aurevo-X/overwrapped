@@ -162,7 +162,8 @@ export class Paper {
 
   distance(a, b) {
     const p = this.position;
-    return Math.hypot(p[b * 3] - p[a * 3], p[b * 3 + 1] - p[a * 3 + 1], p[b * 3 + 2] - p[a * 3 + 2]);
+    const x = p[b * 3] - p[a * 3], y = p[b * 3 + 1] - p[a * 3 + 1], z = p[b * 3 + 2] - p[a * 3 + 2];
+    return Math.sqrt(x * x + y * y + z * z); // much faster than Math.hypot
   }
 
   tighten() {

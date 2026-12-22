@@ -29,3 +29,9 @@ test("a damaged link gives nothing instead of an error", () => {
 test("a tampered number of layers falls back to a known level", () => {
   assert.ok(LEVELS.includes(unpack(pack({ ...gift, layers: 1e9 })).layers));
 });
+
+test("hidden characters cannot disguise a text, joined emojis stay whole", () => {
+  const got = unpack(pack({ ...gift, from: "Zo\u202Eé\n\u2066x\u0007", message: "a\u202Eb\n👨‍👩‍👧" }));
+  assert.equal(got.from, "Zoé x");
+  assert.equal(got.message, "ab\n👨‍👩‍👧");
+});

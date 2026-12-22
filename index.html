@@ -16,7 +16,7 @@
 <body>
   <main id="make" hidden>
     <img src="icon.svg" alt="" width="92" height="92">
-    <h1 data-word="title"></h1>
+    <h1 tabindex="-1" data-word="title"></h1>
     <p id="broken" role="alert" data-word="broken" hidden></p>
     <p class="tagline" data-word="tagline"></p>
     <form id="form">
@@ -37,8 +37,8 @@
 
   <main id="sent" hidden>
     <img src="icon.svg" alt="" width="92" height="92">
-    <h1 data-word="ready"></h1>
-    <input id="link" readonly aria-label="link">
+    <h1 tabindex="-1" data-word="ready"></h1>
+    <input id="link" readonly>
     <button id="send" class="big" data-word="share" hidden></button>
     <button id="copy" class="big" data-word="copy"></button>
     <button id="try" data-word="tryIt"></button>
@@ -46,8 +46,8 @@
   </main>
 
   <main id="play" hidden>
-    <header><h1 id="who"></h1><p id="count" aria-live="polite"></p></header>
-    <canvas id="parcel"></canvas>
+    <header><h1 id="who" tabindex="-1"></h1><p id="count" aria-live="polite"></p></header>
+    <canvas id="parcel" role="img"></canvas>
     <footer><p id="quip" aria-live="polite"></p><button id="give" data-word="give"></button></footer>
   </main>
 

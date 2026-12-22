@@ -69,6 +69,9 @@ export class View {
     return texture;
   }
 
+  /** What comes next is drawn over everything so far. */
+  above() { this.gl.clear(this.gl.DEPTH_BUFFER_BIT); }
+
   drop(texture) { this.gl.deleteTexture(texture); }
 
   /** Clears the page. `middle` and sizes are in CSS pixels. */
@@ -103,7 +106,9 @@ export class View {
       const ux = position[B] - position[A], uy = position[B + 1] - position[A + 1], uz = position[B + 2] - position[A + 2];
       const vx = position[C] - position[A], vy = position[C + 1] - position[A + 1], vz = position[C + 2] - position[A + 2];
       const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-      for (const k of [A, B, C]) { facing[k] += nx; facing[k + 1] += ny; facing[k + 2] += nz; }
+      facing[A] += nx; facing[A + 1] += ny; facing[A + 2] += nz;
+      facing[B] += nx; facing[B + 1] += ny; facing[B + 2] += nz;
+      facing[C] += nx; facing[C + 1] += ny; facing[C + 2] += nz;
     }
     let n = 0;
     for (const triangle of triangles) {

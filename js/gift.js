@@ -3,10 +3,13 @@ export const LEVELS = [3, 7, 12];
 export const MESSAGE = 280;
 export const NAME = 40;
 
-const cut = (text, most) => [...String(text)].slice(0, most).join("");
+// Characters that reverse or hide text could disguise who is writing.
+const HIDDEN = /[\u202A-\u202E\u2066-\u2069\u200E\u200F]|(?!\n)\p{Cc}/gu;
+const cut = (text, most) => [...String(text).replace(HIDDEN, "")].slice(0, most).join("");
+const line = (text) => cut(String(text).replace(/\s+/g, " "), NAME);
 
 export function pack({ message, from, layers, seed }) {
-  const text = JSON.stringify([1, layers, seed >>> 0, cut(from, NAME), cut(message, MESSAGE)]);
+  const text = JSON.stringify([1, layers, seed >>> 0, line(from), cut(message, MESSAGE)]);
   const bytes = new TextEncoder().encode(text);
   return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
@@ -18,7 +21,7 @@ export function unpack(code) {
     if (version !== 1 || typeof message !== "string" || typeof from !== "string") return null;
     return {
       message: cut(message, MESSAGE),
-      from: cut(from, NAME),
+      from: line(from),
       layers: LEVELS.includes(layers) ? layers : LEVELS[1],
       seed: seed >>> 0,
     };

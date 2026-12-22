@@ -9,9 +9,8 @@ export class Parcel {
   constructor(canvas, { layers, seed, fragile, sound, onTouch, onLayer, onOpen }) {
     Object.assign(this, { canvas, layers, sound, onTouch, onLayer, onOpen });
     this.random = randomizer(seed);
-    this.view = new View(canvas);
-    this.wraps = papers(layers, this.random, fragile).map((wrap) => ({ ...wrap, texture: this.view.texture(wrap.picture) }));
-    this.box = this.view.texture(box());
+    this.wraps = papers(layers, this.random, fragile);
+    this.prepare();
     this.index = 0;
     this.falling = [];
     this.sheet = this.next();
@@ -21,10 +20,19 @@ export class Parcel {
     const on = (name, act) => canvas.addEventListener(name, act, { signal: this.stop.signal });
     on("pointerdown", (event) => this.down(event));
     on("pointermove", (event) => { if (event.pointerId === this.pointer) this.sheet?.move(...this.spot(event)); });
-    for (const name of ["pointerup", "pointercancel"]) on(name, (event) => { if (event.pointerId === this.pointer) this.up(); });
-    on("webglcontextlost", (event) => { event.preventDefault(); this.skip(); });
+    for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) on(name, (event) => { if (event.pointerId === this.pointer) this.up(); });
+    on("contextmenu", (event) => event.preventDefault());
+    // Phones may take the graphics away while the page is in the background.
+    on("webglcontextlost", (event) => { event.preventDefault(); this.lost = true; });
+    on("webglcontextrestored", () => { this.lost = false; this.prepare(); });
     this.last = performance.now();
     this.frame = requestAnimationFrame((now) => this.tick(now));
+  }
+
+  prepare() {
+    this.view = new View(this.canvas);
+    for (const wrap of this.wraps) wrap.texture = this.view.texture(wrap.picture);
+    this.box = this.view.texture(this.cardboard ??= box());
   }
 
   next() {
@@ -46,7 +54,7 @@ export class Parcel {
   }
 
   down(event) {
-    if (this.pointer !== undefined || !this.sheet) return;
+    if (this.pointer !== undefined || !this.sheet || event.button > 0) return;
     this.pointer = event.pointerId;
     try { this.canvas.setPointerCapture(event.pointerId); } catch { /* the finger is already gone */ }
     this.onTouch();
@@ -56,10 +64,11 @@ export class Parcel {
   up() {
     this.pointer = undefined;
     this.sheet?.release();
+    this.onTouch(); // iPhones only allow sound once the finger is lifted
   }
 
   tick(now) {
-    this.behind = Math.min(this.behind + now - this.last, FRAME * 5);
+    this.behind = Math.min(this.behind + now - this.last, FRAME * 3);
     this.last = now;
     while (this.behind >= FRAME) {
       this.behind -= FRAME;
@@ -69,15 +78,15 @@ export class Parcel {
     if (this.sheet && this.sheet.rips > this.heard) this.sound.rip(this.sheet.rips - this.heard);
     this.heard = this.sheet?.rips ?? 0;
     if (this.sheet?.done) this.peeled();
-    this.falling = this.falling.filter((old) => old.steps < 260);
-    this.draw();
+    this.falling = this.falling.filter((old) => old.steps < 190);
+    if (!this.lost) this.draw();
     if (this.sheet || this.falling.length) this.frame = requestAnimationFrame((time) => this.tick(time));
     else this.close();
   }
 
   peeled() {
     this.sheet.release();
-    this.falling.push({ sheet: this.sheet, texture: this.wraps[this.index].texture, size: this.size(this.index), steps: 0 });
+    this.falling.push({ sheet: this.sheet, wrap: this.wraps[this.index], size: this.size(this.index), steps: 0 });
     this.index++;
     this.sheet = this.next();
     this.heard = 0;
@@ -95,7 +104,10 @@ export class Parcel {
       view.flat(under ? under.texture : this.box, this.size(this.index + (under ? 1 : 0)), 0.01);
       view.paper(this.sheet, this.wraps[this.index].texture, this.size(this.index), 0.02);
     }
-    this.falling.forEach((old, i) => view.paper(old.sheet, old.texture, old.size, 0.3 + i * 0.05));
+    for (const old of [...this.falling].reverse()) {
+      view.above();
+      view.paper(old.sheet, old.wrap.texture, old.size, 0.02);
+    }
   }
 
   skip() {
