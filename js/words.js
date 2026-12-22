@@ -6,7 +6,7 @@ const en = {
   promise: "No account, no tracking. The message lives in the link itself, so anyone with the link can read it.",
   gift: (from) => (from ? `A gift from ${from}` : "A gift for you"), start: "Grab the paper and pull!", left: (n) => (n === 1 ? "Last layer?" : `${n} layers to go`),
   give: "Open it without tearing", quips: ["Oh. More paper.", "Almost! (no)", "They had tape left.", "Still paper.", "It's getting smaller.", "Someone had time to spare.", "The trees say hello.", "You're doing great.", "This is the last one. Or not.", "Deep breath.", "It's in there somewhere."],
-  time: (t) => `It took you ${t}.`, skipped: "Opened without tearing. No shame.", revenge: "Take revenge: wrap one back", replay: "Again", brag: (t) => `I got through your wrapping in ${t}.`, tell: "Tell them",
+  time: (t) => `It took you ${t}.`, origin: "Written by whoever sent you this link.", skipped: "Opened without tearing. No shame.", revenge: "Take revenge: wrap one back", replay: "Again", brag: (t) => `I got through your wrapping in ${t}.`, tell: "Tell them",
   invite: "I wrapped something for you:", broken: "This gift got lost on the way. Ask for the link again.", fragile: "FRAGILE", source: "Source code",
 };
 const fr = {
@@ -17,7 +17,7 @@ const fr = {
   promise: "Pas de compte, pas de pistage. Le message est dans le lien : toute personne qui a le lien peut le lire.",
   gift: (from) => (from ? `Un cadeau de ${from}` : "Un cadeau pour toi"), start: "Attrape le papier et tire !", left: (n) => (n === 1 ? "Dernière couche ?" : `Encore ${n} couches`),
   give: "Ouvrir sans déchirer", quips: ["Oh. Encore du papier.", "Presque ! (non)", "Il restait du scotch.", "Toujours du papier.", "Ça rétrécit.", "Quelqu'un avait du temps.", "Les arbres te saluent.", "Tu te débrouilles très bien.", "C'est la dernière. Ou pas.", "Respire.", "C'est là-dedans, promis."],
-  time: (t) => `Il t'a fallu ${t}.`, skipped: "Ouvert sans déchirer. Aucune honte.", revenge: "Venge-toi : emballe-lui quelque chose", replay: "Recommencer", brag: (t) => `J'ai vaincu ton emballage en ${t}.`, tell: "Lui dire",
+  time: (t) => `Il t'a fallu ${t}.`, origin: "Écrit par la personne qui t'a envoyé ce lien.", skipped: "Ouvert sans déchirer. Aucune honte.", revenge: "Venge-toi : emballe-lui quelque chose", replay: "Recommencer", brag: (t) => `J'ai vaincu ton emballage en ${t}.`, tell: "Lui dire",
   invite: "J'ai emballé quelque chose pour toi :", broken: "Ce cadeau s'est perdu en route. Redemande le lien.", fragile: "FRAGILE", source: "Code source",
 };
 

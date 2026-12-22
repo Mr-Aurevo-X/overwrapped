@@ -52,7 +52,8 @@ body.playing { position: fixed; inset: 0; overflow: hidden; }
 #text { font: 1.5rem/1.35 Georgia, serif; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 #signed { margin: 14px 0 0; text-align: right; font-style: italic; }
 #signed:empty { display: none; }
-#time { margin: 6px 0; font-size: 1.1rem; }
+.origin { margin: 4px 0 0; font-size: .85rem; opacity: .75; }
+#time { margin: 2px 0 6px; font-size: 1.1rem; }
 #card .big { width: min(100%, 400px); }
 .row { display: flex; gap: 10px; }
 @keyframes pop { from { transform: scale(.2) rotate(-12deg); opacity: 0; } to { transform: rotate(-1.5deg); } }
